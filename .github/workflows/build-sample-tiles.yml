@@ -1,0 +1,80 @@
+name: Build Sample Tiles
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - ".github/workflows/build-sample-tiles.yml"
+      - "Makefile"
+      - "Dockerfile*"
+      - "docker-compose.yml"
+      - "config/**"
+      - "scripts/**"
+      - "style/**"
+      - "symbols/**"
+      - "patterns/**"
+      - "project.mml"
+      - "road-colors.yaml"
+      - "openstreetmap-carto-flex.lua"
+      - "*.sql"
+      - "*.yml"
+
+concurrency:
+  group: sample-tiles-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    name: Render DC sample XYZ tiles
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OSM2PGSQL_CACHE: "512"
+      OSM2PGSQL_NUMPROC: "2"
+      PG_WORK_MEM: 64MB
+      PG_MAINTENANCE_WORK_MEM: 512MB
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Prepare generated directories
+        run: |
+          mkdir -p build out data fonts tmp .cache
+          chmod -R 777 build out data fonts tmp .cache
+
+      - name: Build Docker images
+        run: docker compose build db import renderer
+
+      - name: Download sample extract
+        run: make sample-data
+
+      - name: Import sample extract
+        run: make import-sample
+
+      - name: Render dark sample XYZ tiles
+        run: make render-sample
+
+      - name: Package XYZ tile artifact
+        run: |
+          mkdir -p out/package
+          tar -C out/tiles -czf out/package/osm-standard-dark-dc-xyz.tar.gz dark
+          sha256sum out/package/osm-standard-dark-dc-xyz.tar.gz > out/package/osm-standard-dark-dc-xyz.tar.gz.sha256
+          cp out/tiles/dark/tilejson.json out/package/tilejson.json
+
+      - name: Upload packaged tiles
+        uses: actions/upload-artifact@v4
+        with:
+          name: osm-standard-dark-dc-xyz-package
+          path: out/package/
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload raw XYZ directory
+        uses: actions/upload-artifact@v4
+        with:
+          name: osm-standard-dark-dc-xyz-directory
+          path: out/tiles/dark/
+          if-no-files-found: error
+          retention-days: 14

@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate style scaffold
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Validate Python helpers
+        run: python3 -m py_compile scripts/*.py
+
+      - name: Prepare generated directories
+        run: |
+          mkdir -p build out data fonts tmp .cache
+          chmod -R 777 build out data fonts tmp .cache
+
+      - name: Build renderer image
+        run: docker compose build renderer
+
+      - name: Compile CartoCSS to Mapnik XML
+        run: make validate-style
+
+      - name: Generate sample tile manifests
+        run: |
+          make tile-list
+          make preview-tile-list

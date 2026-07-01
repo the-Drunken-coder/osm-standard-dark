@@ -1,0 +1,43 @@
+# This is the input for scripts/generate_road_colours.py
+
+# All road classes colours will be generated for, in order of importance
+# (biggest first).
+roads:
+  - motorway
+  - trunk
+  - primary
+  - secondary
+
+# The starting and ending hue. The range goes from 0 to 360, with 0 and 360
+# representing red.
+hue: [10, 106]
+
+# The lightness and chroma (also known as saturation) for each type of colour.
+# Lightness ranges from 0 to 100; dark to bright.
+# Chroma ranges from 0 to 100 too; unsaturated to fully saturated.
+classes:
+  # Colours for output into the MSS file
+  mss:
+    fill:
+      lightness: [58, 72]
+      chroma: [40, 28]
+    casing:
+      lightness: [36, 42]
+      chroma: [48, 36]
+    low-zoom:
+      lightness: [50, 64]
+      chroma: [46, 32]
+    low-zoom-casing:
+      lightness: [36, 48]
+      chroma: [44, 38]
+    shield:
+      lightness: [88, 92]
+      chroma: [18, 14]
+  # Colours used by the road shields script
+  shield:
+    fill:
+      lightness: [35, 45]
+      chroma: [18, 18]
+    stroke_fill:
+      lightness: [62, 72]
+      chroma: [20, 20]

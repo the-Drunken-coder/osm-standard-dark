@@ -1,0 +1,9 @@
+name: District of Columbia
+slug: district-of-columbia
+pbf_url: https://download.geofabrik.de/north-america/us/district-of-columbia-latest.osm.pbf
+pbf_path: data/district-of-columbia-latest.osm.pbf
+comparison_bbox: [-77.04, 38.889, -76.995, 38.91]
+comparison_zooms: [12, 13, 14, 15, 16]
+preview_bbox: [-77.038, 38.89, -77.01, 38.907]
+preview_zooms: [12, 13, 14, 15, 16, 17, 18]
+tilejson_bounds: [-77.04, 38.889, -76.995, 38.91]

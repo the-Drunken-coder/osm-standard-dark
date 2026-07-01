@@ -1,0 +1,25 @@
+.thumb.png
+layers/
+data/
+fonts/
+tmp/
+build/
+out/
+.cache/
+*.xml
+*.osm.pbf
+*.mbtiles
+*.pmtiles
+*.dump
+*.sql.gz
+node_modules/
+localconfig.json
+localconfig.js
+.kosmtik-config.yml
+.env
+.DS_Store
+
+# Generated at runtime by Python.
+__pycache__/
+*.pyc
+**/*.pyc
