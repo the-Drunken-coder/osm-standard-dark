@@ -144,14 +144,15 @@ The repository has two workflows:
 
 - `CI` validates Python helpers, builds the renderer image, compiles the style,
   and generates the sample tile manifests on pushes and pull requests.
-- `Build Sample Tiles` imports the District of Columbia extract, renders
+- `Build Sample Tiles` imports the District of Columbia extract only, renders
   `out/tiles/dark/{z}/{x}/{y}.png`, writes TileJSON, and uploads both a raw XYZ
   directory artifact and a gzipped tarball artifact.
 
 `Build Sample Tiles` runs on `main` when rendering inputs change and can also be
 started manually from the GitHub Actions tab. Its packaged artifact is the first
 hosting handoff: another service can unpack or sync the XYZ directory and serve
-it as static raster tiles with the included `tilejson.json`.
+it as static raster tiles with the included `tilejson.json`. It is not a planet
+build.
 
 ## Output Strategy
 
@@ -168,6 +169,10 @@ later TileMux/R2 workflow.
 PMTiles is the next packaging target after the raster render path is stable.
 It is not required for the first milestone because the Mapnik render and visual
 comparison loop should be proven first.
+
+For planet-scale rendering, do not pre-render every XYZ tile at every zoom in
+GitHub Actions. Use a dedicated planet import, on-demand rendering, persistent
+tile cache, and bounded seeding strategy. See [PLANET_RENDERING.md](PLANET_RENDERING.md).
 
 ## Dark Palette Work
 

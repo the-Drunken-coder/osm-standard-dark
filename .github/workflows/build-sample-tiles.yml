@@ -1,5 +1,9 @@
 name: Build Sample Tiles
 
+# This workflow is a small, reproducible render artifact for validation and
+# hosting handoff tests. It is not a planet render. See PLANET_RENDERING.md for
+# the production path.
+
 on:
   workflow_dispatch:
   push:
